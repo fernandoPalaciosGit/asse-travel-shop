@@ -1,17 +1,40 @@
-# Add any directories, files, or patterns you don't want to be tracked by version control
+# Dependencies
 node_modules/
-/.idea/
-.vscode/
-cjs/
+.pnpm-store/
+
+# Build outputs
 dist/
-esm/
-graphql.schema.json
-.out/
-*.tgz
-*.iml
-npmrc
+.next/
+out/
+
+# Turbo
+.turbo/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
 .DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Coverage
 coverage/
-metadata-e2e.json
-build-storybook.log
-nohup.out
+
+# AI
+.atl
