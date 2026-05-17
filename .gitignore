@@ -1,0 +1,17 @@
+# Add any directories, files, or patterns you don't want to be tracked by version control
+node_modules/
+/.idea/
+.vscode/
+cjs/
+dist/
+esm/
+graphql.schema.json
+.out/
+*.tgz
+*.iml
+npmrc
+.DS_Store
+coverage/
+metadata-e2e.json
+build-storybook.log
+nohup.out
