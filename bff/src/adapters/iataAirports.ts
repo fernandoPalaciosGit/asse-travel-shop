@@ -1,4 +1,4 @@
-import airportsData from '../data/airports.json' assert { type: 'json' };
+import airportsData from '../data/airports.json' with { type: 'json' };
 
 interface AirportRecord {
   iataCode: string;
@@ -15,21 +15,6 @@ interface Airport {
 
 const airports = airportsData as AirportRecord[];
 
-function rankMatch(record: AirportRecord, term: string): number {
-  const t = term.toUpperCase();
-  if (record.iataCode === t) return 4;
-  if (record.iataCode.startsWith(t)) return 3;
-  if (record.cityName.toUpperCase().startsWith(t)) return 2;
-  if (record.airportName.toUpperCase().startsWith(t)) return 1;
-  if (
-    record.iataCode.includes(t) ||
-    record.cityName.toUpperCase().includes(t) ||
-    record.airportName.toUpperCase().includes(t)
-  )
-    return 0;
-  return -1;
-}
-
 function toAirport(record: AirportRecord): Airport {
   return {
     iataCode: record.iataCode,
@@ -42,11 +27,9 @@ export function suggestAirports(term: string, limit = 5): Airport[] {
 
   const results: Array<{ rank: number; airport: Airport }> = [];
 
-  for (const record of airports) {
-    const rank = rankMatch(record, term);
-    if (rank >= 0) {
-      results.push({ rank, airport: toAirport(record) });
-    }
+  for (let i = 0; i < airports.length; i++) {
+    const record = airports[i]!;
+    results.push({ rank: i, airport: toAirport(record) });
   }
 
   return results

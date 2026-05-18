@@ -1,16 +1,7 @@
-export class HttpError extends Error {
-  constructor(
-    public readonly status: number,
-    public readonly statusText: string,
-    message?: string,
-  ) {
-    super(message ?? `HTTP ${status}: ${statusText}`);
-    this.name = 'HttpError';
-  }
-}
+import { HttpError } from './HttpError';
 
 export interface HttpClient {
-  get<T>(path: string, params?: Record<string, string>): Promise<T>;
+  get<T>(path: string, params: Record<string, string>): Promise<T>;
   post<T>(path: string, body: unknown): Promise<T>;
 }
 
@@ -18,7 +9,7 @@ export function createFetchHttpClient(baseUrl: string): HttpClient {
   async function request<T>(
     method: string,
     path: string,
-    options: { params?: Record<string, string>; body?: unknown },
+    options: { params?: Record<string, string>; body?: unknown }
   ): Promise<T> {
     let url = `${baseUrl}${path}`;
 
@@ -42,7 +33,7 @@ export function createFetchHttpClient(baseUrl: string): HttpClient {
       throw new HttpError(response.status, response.statusText);
     }
 
-    return response.json() as Promise<T>;
+    return (await response.json()) as Promise<T>;
   }
 
   return {

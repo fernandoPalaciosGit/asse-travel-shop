@@ -7,13 +7,8 @@ import { SortBar } from './features/sorting/SortBar';
 import { useFilters } from './features/filters/hooks/useFilters';
 import { useSort } from './features/sorting/hooks/useSort';
 
-const criteria = parseSearchCriteria(new URLSearchParams(window.location.search));
-
 function ResultsContent() {
-  if (!criteria) {
-    window.location.replace('/');
-    return null;
-  }
+  const criteria = parseSearchCriteria(new URLSearchParams(window.location.search));
 
   const { flightResults, isLoading, isError } = useResults(criteria);
   const { criteria: filterCriteria, applyFilter, resetFilters } = useFilters();
@@ -34,6 +29,8 @@ function ResultsContent() {
       })
     : [];
 
+  if (criteria === null) return null;
+
   return (
     <div>
       <h1>
@@ -44,8 +41,12 @@ function ResultsContent() {
         {criteria.returnDate ? ` — ${criteria.returnDate}` : ''}
         {' · '}
         {criteria.adults} adult{criteria.adults > 1 ? 's' : ''}
-        {criteria.children > 0 ? `, ${criteria.children} child${criteria.children > 1 ? 'ren' : ''}` : ''}
-        {criteria.infants > 0 ? `, ${criteria.infants} infant${criteria.infants > 1 ? 's' : ''}` : ''}
+        {criteria.children > 0
+          ? `, ${criteria.children} child${criteria.children > 1 ? 'ren' : ''}`
+          : ''}
+        {criteria.infants > 0
+          ? `, ${criteria.infants} infant${criteria.infants > 1 ? 's' : ''}`
+          : ''}
       </p>
       <SortBar order={order} onChange={changeSort} />
       <div style={{ display: 'flex', gap: '24px' }}>

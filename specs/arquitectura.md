@@ -17,14 +17,16 @@
 
 ---
 
-### ADR-002 — Estrategia de Rendering: Shell SSR (Next.js 14 + App Router) + MFEs CSR (React 18 + TanStack Router)
+### ADR-002 — Estrategia de Rendering: Shell SSR (Next.js 14 + Pages Router) + MFEs CSR (React 18 + TanStack Router)
 
-**Decisión**: La shell usa Next.js App Router para SSR. Los MFEs son bundles React 18 CSR con TanStack Router para el enrutamiento interno.
+**Decisión**: La shell usa Next.js Pages Router para SSR. Los MFEs son bundles React 18 CSR con TanStack Router para el enrutamiento interno.
 
 **Justificación**:
 - Las páginas de rutas de vuelo necesitan server rendering para SEO (structured data, og:tags, indexado de Google Flights).
 - Los resultados son dinámicos e iniciados por el usuario — CSR es apropiado.
 - TanStack Router en los MFEs provee type-safety en rutas y parámetros.
+
+**Restricción técnica**: `@module-federation/nextjs-mf` (la librería oficial de Module Federation para Next.js) **no soporta App Router**. La librería requiere explícitamente Pages Router. App Router requeriría cambiar la librería de integración MFE, lo que supone un cambio arquitectónico mayor. Pages Router soporta SSR completo via `getServerSideProps` y cumple todos los requisitos de SEO del proyecto.
 
 ---
 
@@ -70,7 +72,7 @@
 | Value Objects | `Airport`, `TripType` (one-way / round-trip), `PassengerCount`, `DateRange` |
 | Features | `search-form` (formulario + validación), `autocomplete` (sugerencias de origen/destino) |
 | Services (por feature) | `locationService.ts` → llama `BFF GET /api/locations/suggest` |
-| Hooks (por feature) | `useSearchForm`, `useAutocomplete` (orquestación + TanStack Query) |
+| Hooks (por feature) | `useSearchForm`, `useAutocompleteSuggestions` (orquestación + TanStack Query) |
 
 **Nota**: La ACL que traduce la respuesta del BFF al tipo `Airport` vive en el BFF, no en el MFE.
 
@@ -139,7 +141,7 @@ asse-travel-shop/
 │   │               ├── services/
 │   │               │   └── autocompleteService.ts # → BFF GET /api/locations/suggest
 │   │               ├── hooks/
-│   │               │   └── useAutocomplete.ts
+│   │               │   └── useAutocompleteSuggestions.ts
 │   │               └── AutocompleteInput.tsx
 │   │
 │   └── results-mfe/                      # React 18 CSR + TanStack Router (MFE remote)
@@ -226,7 +228,7 @@ React + React-DOM compartidos como singletons vía la config `shared` de Module 
 | Capa | Decisión |
 |------|----------|
 | Gestor de monorepo | Turborepo + pnpm workspaces |
-| Shell | Next.js 14 App Router (SSR) |
+| Shell | Next.js 14 Pages Router (SSR) |
 | MFEs | React 18 + Vite + TanStack Router (CSR) |
 | Protocolo MFE | Webpack Module Federation v2 / `@originjs/vite-plugin-federation` |
 | Lenguaje | TypeScript 5.x (modo estricto) |

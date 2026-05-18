@@ -102,7 +102,7 @@ graph TD
     subgraph MFE["apps/search-mfe  (idem results-mfe)"]
         D["domain/\nClases TS puras\nAggregate Roots · Value Objects\nDomain Events"]
         F["features/"]
-        F1["features/autocomplete/\n├─ services/autocompleteService.ts\n├─ hooks/useAutocomplete.ts\n└─ AutocompleteInput.tsx"]
+        F1["features/autocomplete/\n├─ services/autocompleteService.ts\n├─ hooks/useAutocompleteSuggestions.ts\n└─ AutocompleteInput.tsx"]
         F2["features/search-form/\n├─ services/locationService.ts\n├─ hooks/useSearchForm.ts\n└─ SearchForm.tsx"]
         E["SearchWidget.tsx\n(entry point — expuesto via Module Federation)"]
     end

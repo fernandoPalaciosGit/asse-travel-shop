@@ -164,8 +164,8 @@ Chain strategy: size-exception
   - **Spec ref**: S-02, S-11
   - **Dependencias**: T-G3-01, T-G1-03
 
-- [x] T-G3-05 — Crear `useAutocomplete.ts`: TanStack Query, `enabled` cuando `term.length >= 2`, `staleTime` 5 min, query key canónica
-  - **Archivo(s)**: `apps/search-mfe/src/features/autocomplete/hooks/useAutocomplete.ts`
+- [x] T-G3-05 — Crear `useAutocompleteSuggestions.ts`: TanStack Query, `enabled` cuando `term.length >= 2`, `staleTime` 5 min, query key canónica
+  - **Archivo(s)**: `apps/search-mfe/src/features/autocomplete/hooks/useAutocompleteSuggestions.ts`
   - **Spec ref**: S-02, INV-03
   - **Dependencias**: T-G3-04
 

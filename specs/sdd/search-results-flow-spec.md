@@ -67,7 +67,7 @@ Captura, valida y envía la intención de búsqueda de vuelo del usuario. Produc
 | Value Objects | `Airport`, `TripType`, `PassengerCount`, `DateRange` |
 | Features | `search-form` (formulario + validación), `autocomplete` (sugerencias) |
 | Services (por feature) | `locationService.ts` → BFF `GET /api/locations/suggest?q=`; `autocompleteService.ts` → mismo endpoint |
-| Hooks (por feature) | `useSearchForm` (orquestación + TanStack Query), `useAutocomplete` (debounce + query) |
+| Hooks (por feature) | `useSearchForm` (orquestación + TanStack Query), `useAutocompleteSuggestions` (debounce + query) |
 
 **Nota**: La ACL que traduce la fuente externa al tipo `Airport` vive en el BFF, no en el MFE. El MFE solo consume `Airport[]` listos.
 
@@ -84,7 +84,7 @@ Captura, valida y envía la intención de búsqueda de vuelo del usuario. Produc
 | S-07 | En envío válido, el sistema DEBE navegar a `/results` con el esquema de URL definido en los Contratos de integración | MUST |
 | S-08 | El Value Object `Airport` DEBE ser inmutable: solo código IATA + nombre de display | MUST |
 | S-09 | `PassengerCount` DEBE hacer cumplir: adults >= 1; children >= 0; infants >= 0 | MUST |
-| S-10 | El feature `autocomplete` de search-mfe DEBE obtener sugerencias llamando al BFF `GET /api/locations/suggest?q=`; el hook `useAutocomplete` y el service `autocompleteService` son los únicos puntos de llamada | MUST |
+| S-10 | El feature `autocomplete` de search-mfe DEBE obtener sugerencias llamando al BFF `GET /api/locations/suggest?q=`; el hook `useAutocompleteSuggestions` y el service `autocompleteService` son los únicos puntos de llamada | MUST |
 
 #### Escenario: S-01-A — El usuario completa todos los campos y envía (happy path)
 

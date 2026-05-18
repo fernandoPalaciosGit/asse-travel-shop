@@ -1,12 +1,10 @@
-'use client';
-
 import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
 import { RemoteErrorBoundary } from '../../components/RemoteErrorBoundary';
 
 const ResultsPage = dynamic(
   () => import('resultsMfe/ResultsPage').then((m) => ({ default: m.default ?? m })),
-  { ssr: false },
+  { ssr: false }
 );
 
 export default function ResultsRoute() {

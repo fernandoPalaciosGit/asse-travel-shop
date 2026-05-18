@@ -26,9 +26,12 @@ interface BffProviderProps {
   queryClient?: QueryClient;
 }
 
-export function BffProvider({ baseUrl = DEFAULT_BFF_URL, children, queryClient }: BffProviderProps) {
+export function BffProvider({
+  baseUrl = DEFAULT_BFF_URL,
+  children,
+  queryClient,
+}: BffProviderProps) {
   const client = useMemo(() => createFetchHttpClient(baseUrl), [baseUrl]);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const qc = useMemo(() => queryClient ?? createDefaultQueryClient(), [queryClient]);
 
   return (

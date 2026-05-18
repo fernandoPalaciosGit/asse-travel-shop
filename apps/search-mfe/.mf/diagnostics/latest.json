@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"npx tsc --project /Users/fernando.palacios/repositories/Odigeo/asse-travel-shop/apps/search-mfe/node_modules/.federation/tsconfig.ce3e82da14e419b5aabfffe2005a681a.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "npx tsc --project /Users/fernando.palacios/repositories/Odigeo/asse-travel-shop/apps/search-mfe/node_modules/.federation/tsconfig.ce3e82da14e419b5aabfffe2005a681a.json"
+    },
+    "timestamp": 1779621726226
+  }
+}

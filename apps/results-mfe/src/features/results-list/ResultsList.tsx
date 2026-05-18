@@ -18,7 +18,11 @@ function formatTime(isoString: string): string {
 
 export function ResultsList({ offers, isLoading, isError }: ResultsListProps) {
   if (isLoading) {
-    return <div role="status" aria-live="polite">Loading flights...</div>;
+    return (
+      <div role="status" aria-live="polite">
+        Loading flights...
+      </div>
+    );
   }
 
   if (isError) {
@@ -50,7 +54,12 @@ export function ResultsList({ offers, isLoading, isError }: ResultsListProps) {
             <div>
               <strong>{offer.airline.name}</strong>
               {offer.airline.logoUrl && (
-                <img src={offer.airline.logoUrl} alt={`${offer.airline.name} logo`} width={24} height={24} />
+                <img
+                  src={offer.airline.logoUrl}
+                  alt={`${offer.airline.name} logo`}
+                  width={24}
+                  height={24}
+                />
               )}
             </div>
             <div>

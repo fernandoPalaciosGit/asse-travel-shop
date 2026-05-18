@@ -731,10 +731,10 @@ export const flightSearchKeys = {
 };
 ```
 
-### 4.2 `useAutocomplete`
+### 4.2 `useAutocompleteSuggestions`
 
 ```ts
-// apps/search-mfe/src/features/autocomplete/hooks/useAutocomplete.ts
+// apps/search-mfe/src/features/autocomplete/hooks/useAutocompleteSuggestions.ts
 import { useQuery } from '@tanstack/react-query';
 import type { Airport } from '@asse/shared-kernel';
 import { fetchLocationSuggestions } from '../services/locationService';
@@ -742,7 +742,7 @@ import { autocompleteKeys } from '../services/queryKeys';
 
 const MIN_CHARS = 2;
 
-export const useAutocomplete = (rawTerm: string) => {
+export const useAutocompleteSuggestions = (rawTerm: string) => {
   const term = rawTerm.trim();
   return useQuery<Airport[]>({
     queryKey: autocompleteKeys.byTerm(term),
@@ -1270,7 +1270,7 @@ export const searchFlights = (input: FlightSearchInput): FlightOffer[] => {
 
 ### D-06 — TanStack Query como único repositorio
 - **Contexto**: ADR-005 elimina la capa Repository formal.
-- **Decisión**: `useAutocomplete` y `useResults` exponen el `UseQueryResult` directo. `select` mapea la respuesta cruda al agregado (`FlightResults.fromOffers`).
+- **Decisión**: `useAutocompleteSuggestions` y `useResults` exponen el `UseQueryResult` directo. `select` mapea la respuesta cruda al agregado (`FlightResults.fromOffers`).
 - **Alternativas rechazadas**: Interface `LocationSuggestionsRepository` + adapter — duplica lo que `useQuery + queryFn` ya provee.
 
 ### D-07 — Mock determinístico en el BFF (no en el MFE)

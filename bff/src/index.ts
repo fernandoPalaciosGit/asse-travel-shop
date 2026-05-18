@@ -18,4 +18,7 @@ app.get('/health', (_req, res) => {
 
 app.listen(PORT, () => {
   console.log(`BFF listening on http://localhost:${PORT}`);
+}).on('error', (err: NodeJS.ErrnoException) => {
+  console.error(`  Run: lsof -ti :${PORT} | xargs kill -9`);
+  process.exit(1);
 });

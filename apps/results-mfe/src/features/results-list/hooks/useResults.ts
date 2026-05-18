@@ -13,7 +13,11 @@ export function useResults(criteria: SearchCriteria | null) {
   const http = useBffClient();
   const service = useMemo(() => createFlightService(http), [http]);
 
-  const { data: flightResults, isLoading, isError } = useQuery({
+  const {
+    data: flightResults,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: flightSearchKeys.byCriteria(criteria!),
     queryFn: () => service.search(criteria!),
     select: (offers) => FlightResults.fromOffers(offers),

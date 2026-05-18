@@ -1,3 +1,5 @@
+import type { TripType } from '@asse/shared-kernel';
+
 const IATA_REGEX = /^[A-Z]{3}$/;
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -9,7 +11,7 @@ export interface SearchCriteria {
   adults: number;
   children: number;
   infants: number;
-  tripType: 'one-way' | 'round-trip';
+  tripType: TripType;
 }
 
 /** Canonical parser — returns null if any required param is missing or invalid (INV-06, INV-08) */
@@ -17,11 +19,11 @@ export function parseSearchCriteria(params: URLSearchParams): SearchCriteria | n
   const origin = params.get('origin') ?? '';
   const destination = params.get('destination') ?? '';
   const departDate = params.get('departDate') ?? '';
-  const returnDate = params.get('returnDate') ?? undefined;
+  const returnDate = params.get('returnDate') ?? '';
   const adults = parseInt(params.get('adults') ?? '', 10);
   const children = parseInt(params.get('children') ?? '0', 10);
   const infants = parseInt(params.get('infants') ?? '0', 10);
-  const tripType = params.get('tripType') as 'one-way' | 'round-trip' | null;
+  const tripType = params.get('tripType') as TripType | null;
 
   if (!IATA_REGEX.test(origin)) return null;
   if (!IATA_REGEX.test(destination)) return null;
