@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button } from '@asse/ui-components';
+import { Button } from '@asse/ui-design';
 import { useSearchFormContext } from '../providers/SearchFormProvider';
 
 interface SearchButtonProps {

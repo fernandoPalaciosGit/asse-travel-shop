@@ -1,4 +1,4 @@
-import { Button } from '@asse/ui-components';
+import { Button } from '@asse/ui-design';
 
 interface PassengerFieldProps {
   id: string;

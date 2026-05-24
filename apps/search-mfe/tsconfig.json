@@ -5,7 +5,7 @@
     "noEmit": true,
     "paths": {
       "@asse/shared-kernel": ["../../packages/shared-kernel/src/index.ts"],
-      "@asse/ui-components": ["../../packages/ui-components/src/index.ts"]
+      "@asse/ui-design": ["../../packages/ui-design/src/index.ts"]
     }
   },
   "include": ["src/**/*"],

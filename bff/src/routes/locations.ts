@@ -12,6 +12,6 @@ locationsRouter.get('/suggest', (req, res) => {
     return;
   }
 
-  const suggestions = suggestAirports(parsed.data.q, 5);
+  const suggestions = suggestAirports(parsed.data.queryAirport, 5);
   res.json(suggestions);
 });

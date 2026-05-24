@@ -78,9 +78,9 @@ importers:
       '@asse/shared-kernel':
         specifier: workspace:*
         version: link:../../packages/shared-kernel
-      '@asse/ui-components':
+      '@asse/ui-design':
         specifier: workspace:*
-        version: link:../../packages/ui-components
+        version: link:../../packages/ui-design
       '@tanstack/react-query':
         specifier: ^5.40.0
         version: 5.100.10(react@18.3.1)
@@ -206,7 +206,7 @@ importers:
         specifier: ^5.4.0
         version: 5.9.3
 
-  packages/ui-components:
+  packages/ui-design:
     dependencies:
       '@radix-ui/react-label':
         specifier: ^2.1.0
