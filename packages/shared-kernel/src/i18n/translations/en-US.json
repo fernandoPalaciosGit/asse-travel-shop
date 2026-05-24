@@ -1,0 +1,9 @@
+{
+  "error.origin-missing": "Please select an origin airport",
+  "error.destination-missing": "Please select a destination airport",
+  "error.same-origin-destination": "Origin and destination cannot be the same",
+  "error.depart-date-missing": "Please select a departure date",
+  "error.return-date-missing": "Please select a return date",
+  "error.return-date-not-after-depart": "Return date must be after departure date",
+  "error.invalid-passenger-count": "Passenger count is invalid"
+}

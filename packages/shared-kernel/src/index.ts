@@ -11,3 +11,6 @@ export { HttpError } from './http/HttpError.js';
 export { BffProvider, useBffClient } from './http/BffProvider.js';
 
 export { useDebounce } from './hooks/useDebounce.js';
+
+export { TranslationProvider, useTranslation } from './i18n/TranslationProvider.js';
+export type { Locale, TranslationMap } from './i18n/types.js';
