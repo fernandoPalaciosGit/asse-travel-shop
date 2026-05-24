@@ -9,3 +9,5 @@ export { Flex } from './components/Flex';
 export type { FlexProps } from './components/Flex';
 export { Stack } from './components/Stack';
 export type { StackProps } from './components/Stack';
+export { PageLayout } from './components/PageLayout';
+export type { PageLayoutProps } from './components/PageLayout';

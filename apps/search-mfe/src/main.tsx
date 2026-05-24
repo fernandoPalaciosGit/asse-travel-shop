@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { PageLayout } from '@asse/ui-design';
 import './globals.css';
 import SearchWidget from './SearchWidget';
 
@@ -8,6 +9,8 @@ if (!root) throw new Error('Root element not found');
 
 createRoot(root).render(
   <StrictMode>
-    <SearchWidget />
+    <PageLayout>
+      <SearchWidget />
+    </PageLayout>
   </StrictMode>
 );
