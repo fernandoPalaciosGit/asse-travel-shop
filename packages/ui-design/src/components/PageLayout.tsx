@@ -6,7 +6,7 @@ export interface PageLayoutProps extends HTMLAttributes<HTMLDivElement> {
 
 export function PageLayout({ className = '', children, ...props }: PageLayoutProps) {
   return (
-    <div className={`min-h-screen bg-primary-30 ${className}`.trim()} {...props}>
+    <div className={`min-h-screen bg-primary-50 p-4 ${className}`.trim()} {...props}>
       {children}
     </div>
   );
