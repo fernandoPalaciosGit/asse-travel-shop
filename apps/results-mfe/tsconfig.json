@@ -2,12 +2,12 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    "outDir": "./dist",
-    "rootDir": "./src",
+    "noEmit": true,
     "paths": {
-      "@asse/shared-kernel": ["../../packages/shared-kernel/src/index.ts"]
+      "@asse/shared-kernel": ["../../packages/shared-kernel/src/index.ts"],
+      "@asse/ui-design": ["../../packages/ui-design/src/index.ts"]
     }
   },
-  "include": ["src/**/*", "vite.config.ts"],
+  "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
 }
