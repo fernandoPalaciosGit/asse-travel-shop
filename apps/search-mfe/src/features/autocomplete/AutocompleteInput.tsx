@@ -38,6 +38,7 @@ export function AutocompleteInput({
         aria-haspopup="listbox"
         value={value}
         placeholder={placeholder}
+        autoComplete="off"
         onChange={onInputChange}
         onBlur={onBlur}
         onKeyDown={onKeyDown}

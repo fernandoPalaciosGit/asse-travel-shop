@@ -19,7 +19,7 @@ export function AutocompleteSuggestions({
   const { suggestions, isFetching } = useAutocompleteSuggestions(inputText);
 
   return (
-    <div className="absolute left-0 right-0 top-full z-10 mt-1 overflow-hidden rounded-md border border-border bg-background shadow-lg">
+    <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-md border border-border bg-background shadow-lg">
       {isFetching && (
         <div className="px-3 py-2 text-sm text-muted-foreground" aria-live="polite">
           Loading...

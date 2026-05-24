@@ -5,7 +5,7 @@ import { TripTypeField } from './components/TripTypeField';
 import { LocationField } from './components/LocationField';
 import { DateField } from './components/DateField';
 import { PassengerGroup } from './components/PassengerGroup';
-import { SearchButton } from './components/SearchButton';
+import SearchButton from './components/SearchButton';
 
 export function SearchForm() {
   const { formState } = useSearchFormContext();
@@ -18,11 +18,11 @@ export function SearchForm() {
       <Flex
         direction="col"
         gap="3"
-        className="md:flex-row md:gap-0 md:overflow-hidden md:rounded-lg md:border md:border-border"
+        className="md:flex-row md:gap-0 md:rounded-lg md:border md:border-border"
       >
         <Flex
           direction="col"
-          className="overflow-hidden rounded-lg border border-border md:flex-1 md:flex-row md:rounded-none md:border-0 md:border-r md:border-border"
+          className="overflow-hidden rounded-lg border border-border md:flex-1 md:flex-row md:overflow-visible md:rounded-none md:border-0 md:border-r md:border-border"
         >
           <Box className="border-b border-border px-4 py-3 md:flex-1 md:border-b-0 md:border-r md:border-border md:px-4 md:py-4">
             <LocationField field="origin" label="Origin" placeholder="From..." />
@@ -48,7 +48,9 @@ export function SearchForm() {
         </Box>
       </Flex>
 
-      <SearchButton />
+      <div className="flex justify-end">
+        <SearchButton />
+      </div>
     </SearchFormRoot>
   );
 }

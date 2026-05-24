@@ -1,17 +1,23 @@
-import type { ReactNode } from 'react';
+import type { FC } from 'react';
 import { Button } from '@asse/ui-design';
 import { useSearchFormContext } from '../providers/SearchFormProvider';
+import { useTranslation } from '@asse/shared-kernel';
 
-interface SearchButtonProps {
-  children?: ReactNode;
-}
-
-export function SearchButton({ children = 'Search flights' }: SearchButtonProps) {
+const SearchButton: FC = () => {
   const { isValid } = useSearchFormContext();
+  const t = useTranslation();
+  const valid = isValid();
 
   return (
-    <Button type="submit" variant="primary" className="w-full py-3 text-base" disabled={!isValid()}>
-      {children}
+    <Button
+      type="submit"
+      variant={valid ? 'primary' : 'secondary'}
+      className="w-full md:w-auto py-3 text-base"
+      disabled={!valid}
+    >
+      {t('search.button')}
     </Button>
   );
-}
+};
+
+export default SearchButton;
