@@ -15,7 +15,8 @@
     "@asse/ui-design": "workspace:*",
     "@tanstack/react-query": "^5.40.0",
     "react": "^18.3.0",
-    "react-dom": "^18.3.0"
+    "react-dom": "^18.3.0",
+    "zod": "^3.23.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

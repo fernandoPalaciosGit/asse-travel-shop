@@ -1,7 +1,17 @@
-import type { TripType } from '@asse/shared-kernel';
-import { isTripType } from '@asse/shared-kernel';
+import { z } from 'zod';
 import type { ISearchQuery } from './SearchQuery';
 import type { SearchQuery } from './SearchQuery';
+
+const UrlParamsSchema = z.object({
+  origin: z.string().default(''),
+  destination: z.string().default(''),
+  departDate: z.string().default(''),
+  returnDate: z.string().optional(),
+  tripType: z.enum(['one-way', 'round-trip']).default('round-trip'),
+  adults: z.coerce.number().int().min(1).default(1),
+  children: z.coerce.number().int().min(0).default(0),
+  infants: z.coerce.number().int().min(0).default(0),
+});
 
 export class SearchRequest {
   static fromSearchQuery(query: SearchQuery): URLSearchParams {
@@ -16,29 +26,27 @@ export class SearchRequest {
     });
 
     // INV-08: returnDate MUST NOT appear for one-way
-    if (query.tripType === 'one-way' && query.returnDate) {
-      params.set('returnDate', '');
+    if (query.tripType === 'round-trip' && query.returnDate) {
+      params.set('returnDate', query.returnDate);
     }
 
     return params;
   }
 
   static fromUrlParams(params: URLSearchParams): ISearchQuery {
-    const tripType: TripType = isTripType(params.get('tripType'))
-      ? (params.get('tripType') as TripType)
-      : 'round-trip';
+    const raw = Object.fromEntries(params.entries());
+    const parsed = UrlParamsSchema.parse(raw);
 
-    // DEFAULT FORM STATE
     return {
-      origin: { iataCode: params.get('origin') ?? '', displayName: '' },
-      destination: { iataCode: params.get('destination') ?? '', displayName: '' },
-      departDate: params.get('departDate') ?? '',
-      returnDate: params.get('returnDate') ?? undefined,
-      tripType,
+      origin: { iataCode: parsed.origin, displayName: '' },
+      destination: { iataCode: parsed.destination, displayName: '' },
+      departDate: parsed.departDate,
+      returnDate: parsed.returnDate,
+      tripType: parsed.tripType,
       passengers: {
-        adults: Number(params.get('adults') ?? 1),
-        children: Number(params.get('children') ?? 0),
-        infants: Number(params.get('infants') ?? 0),
+        adults: parsed.adults,
+        children: parsed.children,
+        infants: parsed.infants,
       },
     };
   }
