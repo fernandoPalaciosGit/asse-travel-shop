@@ -10,7 +10,7 @@ export function useAutocompleteSuggestions(queryTerm: string) {
 
   const { data: suggestions = [], isFetching } = useQuery({
     queryKey: autocompleteKeys.byTerm(queryTerm),
-    queryFn: () => suggestAirport(queryTerm),
+    queryFn: ({ signal }) => suggestAirport(queryTerm, signal),
     enabled: queryTerm.length >= 2,
     staleTime: 5 * 60 * 1000,
     retry: 1,

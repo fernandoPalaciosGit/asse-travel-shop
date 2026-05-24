@@ -5,9 +5,9 @@ export function useAutocompleteService() {
   const http = useBffClient();
 
   return useCallback(
-    (term: string): Promise<Airport[]> => {
+    (term: string, signal?: AbortSignal): Promise<Airport[]> => {
       if (term.length < 2) return Promise.resolve([]);
-      return http.get<Airport[]>('/api/locations/suggest', { q: term });
+      return http.get<Airport[]>('/api/locations/suggest', { queryAirport: term }, signal);
     },
     [http]
   );

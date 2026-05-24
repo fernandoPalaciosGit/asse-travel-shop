@@ -1,7 +1,7 @@
 import { HttpError } from './HttpError';
 
 export interface HttpClient {
-  get<T>(path: string, params: Record<string, string>): Promise<T>;
+  get<T>(path: string, params: Record<string, string>, signal?: AbortSignal): Promise<T>;
   post<T>(path: string, body: unknown): Promise<T>;
 }
 
@@ -9,7 +9,7 @@ export function createFetchHttpClient(baseUrl: string): HttpClient {
   async function request<T>(
     method: string,
     path: string,
-    options: { params?: Record<string, string>; body?: unknown }
+    options: { params?: Record<string, string>; body?: unknown; signal?: AbortSignal }
   ): Promise<T> {
     let url = `${baseUrl}${path}`;
 
@@ -21,6 +21,7 @@ export function createFetchHttpClient(baseUrl: string): HttpClient {
     const init: RequestInit = {
       method,
       headers: { 'Content-Type': 'application/json' },
+      ...(options.signal !== undefined && { signal: options.signal }),
     };
 
     if (options.body !== undefined) {
@@ -37,7 +38,8 @@ export function createFetchHttpClient(baseUrl: string): HttpClient {
   }
 
   return {
-    get: (path, params) => request('GET', path, { params }),
+    get: (path, params, signal) =>
+      request('GET', path, { params, ...(signal !== undefined && { signal }) }),
     post: (path, body) => request('POST', path, { body }),
   };
 }
