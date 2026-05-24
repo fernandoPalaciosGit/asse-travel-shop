@@ -6,6 +6,7 @@ interface AirportRecord {
   cityName: string;
   countryName: string;
   countryCode: string;
+  rank: number;
 }
 
 interface Airport {
@@ -22,18 +23,21 @@ function toAirport(record: AirportRecord): Airport {
   };
 }
 
-export function suggestAirports(term: string, limit = 5): Airport[] {
+function matchesTerm(record: AirportRecord, term: string): boolean {
+  const t = term.toLowerCase();
+  return (
+    record.iataCode.toLowerCase().includes(t) ||
+    record.cityName.toLowerCase().includes(t) ||
+    record.airportName.toLowerCase().includes(t)
+  );
+}
+
+export function suggestAirports(term: string, limit: number): Airport[] {
   if (term.length < 2) return [];
 
-  const results: Array<{ rank: number; airport: Airport }> = [];
-
-  for (let i = 0; i < airports.length; i++) {
-    const record = airports[i]!;
-    results.push({ rank: i, airport: toAirport(record) });
-  }
-
-  return results
+  return airports
+    .filter((record) => matchesTerm(record, term))
     .sort((a, b) => b.rank - a.rank)
     .slice(0, limit)
-    .map((r) => r.airport);
+    .map(toAirport);
 }
