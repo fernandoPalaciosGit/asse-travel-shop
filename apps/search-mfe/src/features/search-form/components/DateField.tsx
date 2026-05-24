@@ -1,3 +1,4 @@
+import { Input, Label } from '@asse/ui-components';
 import { useSearchFormContext } from '../providers/SearchFormProvider';
 
 interface DateFieldProps {
@@ -12,9 +13,9 @@ export function DateField({ field, label }: DateFieldProps) {
   const min = field === 'returnDate' ? formState.departDate || today : today;
 
   return (
-    <div>
-      <label htmlFor={field}>{label}</label>
-      <input
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={field}>{label}</Label>
+      <Input
         id={field}
         type="date"
         value={value}

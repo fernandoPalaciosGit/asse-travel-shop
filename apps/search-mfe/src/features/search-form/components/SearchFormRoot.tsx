@@ -15,6 +15,7 @@ export function SearchFormRoot({ children }: SearchFormRootProps) {
         handleSubmit();
       }}
       noValidate
+      className="flex flex-col gap-4 rounded-2xl bg-background p-6 shadow-lg"
     >
       {children}
     </form>

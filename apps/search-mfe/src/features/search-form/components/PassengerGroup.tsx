@@ -6,8 +6,8 @@ export function PassengerGroup() {
   const passengers = formState.passengers;
 
   return (
-    <fieldset>
-      <legend>Passengers</legend>
+    <fieldset className="flex flex-col gap-3 rounded-md border border-border p-4">
+      <legend className="px-1 text-sm font-semibold text-foreground">Passengers</legend>
       <PassengerField
         id="adults"
         label="Adults"

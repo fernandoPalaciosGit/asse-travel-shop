@@ -22,7 +22,7 @@ export function LocationField({ field, label, placeholder }: LocationFieldProps)
   } = useLocationInputState(field);
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div className="relative">
       <AutocompleteInput
         label={label}
         placeholder={placeholder ?? 'Type an airport or city...'}

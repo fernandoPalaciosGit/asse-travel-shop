@@ -4,7 +4,8 @@
     "jsx": "react-jsx",
     "noEmit": true,
     "paths": {
-      "@asse/shared-kernel": ["../../packages/shared-kernel/src/index.ts"]
+      "@asse/shared-kernel": ["../../packages/shared-kernel/src/index.ts"],
+      "@asse/ui-components": ["../../packages/ui-components/src/index.ts"]
     }
   },
   "include": ["src/**/*"],

@@ -1,4 +1,6 @@
-import { RefObject, useId } from 'react';
+import { useId } from 'react';
+import type { RefObject } from 'react';
+import { Input, Label } from '@asse/ui-components';
 
 interface AutocompleteInputProps {
   label: string;
@@ -21,9 +23,9 @@ export function AutocompleteInput({
 }: AutocompleteInputProps) {
   const id = useId();
   return (
-    <>
-      <label htmlFor={id}>{label}</label>
-      <input
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      <Input
         ref={inputRef}
         id={id}
         type="text"
@@ -36,6 +38,6 @@ export function AutocompleteInput({
         onBlur={onBlur}
         onKeyDown={onKeyDown}
       />
-    </>
+    </div>
   );
 }
