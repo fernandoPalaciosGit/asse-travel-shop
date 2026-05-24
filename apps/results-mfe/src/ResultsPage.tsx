@@ -1,4 +1,4 @@
-import { BffProvider } from '@asse/shared-kernel';
+import { BffProvider, TranslationProvider } from '@asse/shared-kernel';
 import { parseSearchCriteria } from './domain/parseSearchCriteria';
 import { useResults } from './features/results-list/hooks/useResults';
 import { ResultsList } from './features/results-list/ResultsList';
@@ -62,7 +62,9 @@ function ResultsContent() {
 export default function ResultsPage() {
   return (
     <BffProvider>
-      <ResultsContent />
+      <TranslationProvider locale="en-US">
+        <ResultsContent />
+      </TranslationProvider>
     </BffProvider>
   );
 }

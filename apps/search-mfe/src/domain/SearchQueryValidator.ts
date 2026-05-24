@@ -1,7 +1,7 @@
 import { PassengerCount } from './PassengerCount';
 import type { ISearchQuery } from './SearchQuery';
 
-export type ValidationFailure =
+type ValidationFailure =
   | 'origin-missing'
   | 'destination-missing'
   | 'depart-date-missing'
@@ -10,41 +10,46 @@ export type ValidationFailure =
   | 'same-origin-destination'
   | 'invalid-passenger-count';
 
-declare const _validatedBrand: unique symbol;
-export type ValidatedSearchInput = ISearchQuery & { readonly [_validatedBrand]: void };
+type FieldName = keyof ISearchQuery;
+
+export type ValidationSuccess = { ok: true; value: ISearchQuery };
+export type ValidationError = {
+  ok: false;
+  failures: Partial<Record<FieldName, ValidationFailure[]>>;
+};
 
 export class SearchQueryValidator {
-  static validate(
-    input: ISearchQuery
-  ): { ok: true; value: ValidatedSearchInput } | { ok: false; failures: ValidationFailure[] } {
-    const failures: ValidationFailure[] = [];
+  static validate(input: ISearchQuery): ValidationSuccess | ValidationError {
+    const failures: Partial<Record<FieldName, ValidationFailure[]>> = {};
 
-    if (!input.origin?.iataCode) failures.push('origin-missing');
-    if (!input.destination?.iataCode) failures.push('destination-missing');
-    if (!input.departDate) failures.push('depart-date-missing');
+    if (!input.origin?.iataCode) {
+      failures.origin = ['origin-missing'];
+    }
+
+    if (!input.destination?.iataCode) {
+      failures.destination = ['destination-missing'];
+    } else if (input.origin?.iataCode && input.origin.iataCode === input.destination.iataCode) {
+      failures.destination = ['same-origin-destination'];
+    }
+
+    if (!input.departDate) {
+      failures.departDate = ['depart-date-missing'];
+    }
 
     if (input.tripType === 'round-trip') {
       if (!input.returnDate) {
-        failures.push('return-date-missing');
+        failures.returnDate = ['return-date-missing'];
       } else if (input.departDate && input.returnDate <= input.departDate) {
-        failures.push('return-date-not-after-depart');
+        failures.returnDate = ['return-date-not-after-depart'];
       }
     }
 
-    if (
-      input.origin?.iataCode &&
-      input.destination?.iataCode &&
-      input.origin.iataCode === input.destination.iataCode
-    ) {
-      failures.push('same-origin-destination');
-    }
-
     if (!PassengerCount.create(input.passengers).ok) {
-      failures.push('invalid-passenger-count');
+      failures.passengers = ['invalid-passenger-count'];
     }
 
-    if (failures.length > 0) return { ok: false, failures };
+    if (Object.keys(failures).length === 0) return { ok: true, value: input };
 
-    return { ok: true, value: input as ValidatedSearchInput };
+    return { ok: false, failures };
   }
 }

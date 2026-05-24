@@ -1,4 +1,5 @@
 import { useLocationInputState } from '../hooks/useLocationInputState';
+import { useSearchFormContext } from '../providers/SearchFormProvider';
 import { AutocompleteInput } from '../../autocomplete/AutocompleteInput';
 import { AutocompleteSuggestions } from '../../autocomplete/AutocompleteSuggestions';
 
@@ -9,6 +10,7 @@ interface LocationFieldProps {
 }
 
 export function LocationField({ field, label, placeholder }: LocationFieldProps) {
+  const { fieldFailures } = useSearchFormContext();
   const {
     inputText,
     queryText,
@@ -31,6 +33,7 @@ export function LocationField({ field, label, placeholder }: LocationFieldProps)
         onInputChange={handleInputChange}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
+        errors={fieldFailures[field]}
       />
       {isOpen && (
         <AutocompleteSuggestions

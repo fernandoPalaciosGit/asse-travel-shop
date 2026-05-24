@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import useSearchForm from './useSearchForm';
 import type { ISearchQuery } from '../../../domain/SearchQuery';
+import type { ValidationError } from '../../../domain/SearchQueryValidator';
 import { SearchRequest } from '../../../domain/SearchRequest';
 
 interface SearchFormContextValue {
@@ -8,6 +9,7 @@ interface SearchFormContextValue {
   setField: <K extends keyof ISearchQuery>(field: K, value: ISearchQuery[K]) => void;
   isValid: () => boolean;
   handleSubmit: () => void;
+  fieldFailures: ValidationError['failures'];
 }
 
 const SearchFormContext = createContext<SearchFormContextValue | null>(null);

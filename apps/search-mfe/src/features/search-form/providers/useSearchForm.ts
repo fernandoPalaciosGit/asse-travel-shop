@@ -2,7 +2,6 @@ import { useState, useCallback, useMemo } from 'react';
 import type { ISearchQuery } from '../../../domain/SearchQuery';
 import { SearchQuery } from '../../../domain/SearchQuery';
 import { SearchQueryValidator } from '../../../domain/SearchQueryValidator';
-import type { FieldName, ValidationFailure } from '../../../domain/SearchQueryValidator';
 import { SearchRequest } from '../../../domain/SearchRequest';
 
 const useSearchForm = (initialState: ISearchQuery) => {
@@ -15,9 +14,9 @@ const useSearchForm = (initialState: ISearchQuery) => {
 
   const isValid = useCallback(() => validationResult.ok, [validationResult]);
 
-  const fieldFailures = useMemo((): Partial<Record<FieldName, ValidationFailure>> => {
+  const fieldFailures = useMemo(() => {
     if (validationResult.ok) return {};
-    return validationResult.fieldFailures;
+    return validationResult.failures;
   }, [validationResult]);
 
   const handleSubmit = useCallback(() => {
