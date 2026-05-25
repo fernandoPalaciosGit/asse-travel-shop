@@ -2,6 +2,19 @@ import { searchUrlSchema } from '@asse/shared-kernel';
 import type { ISearchQuery } from './SearchQuery';
 import type { SearchQuery } from './SearchQuery';
 
+const DEFAULT_SEARCH_REQUEST = {
+  origin: { iataCode: '', displayName: '' },
+  destination: { iataCode: '', displayName: '' },
+  departDate: '',
+  tripType: 'one-way',
+  returnDate: undefined,
+  passengers: {
+    adults: 0,
+    children: 0,
+    infants: 0,
+  },
+} satisfies ISearchQuery;
+
 export class SearchRequest {
   static fromSearchQuery(query: SearchQuery): URLSearchParams {
     const params = new URLSearchParams({
@@ -24,18 +37,25 @@ export class SearchRequest {
 
   static fromUrlParams(params: URLSearchParams): ISearchQuery {
     const raw = Object.fromEntries(params.entries());
-    const parsed = searchUrlSchema.parse(raw);
+    const parsed = searchUrlSchema.safeParse(raw);
+
+    if (!parsed.success) {
+      return DEFAULT_SEARCH_REQUEST;
+    }
+
+    const { infants, children, departDate, returnDate, adults, tripType, origin, destination } =
+      parsed.data;
 
     return {
-      origin: { iataCode: parsed.origin, displayName: '' },
-      destination: { iataCode: parsed.destination, displayName: '' },
-      departDate: parsed.departDate,
-      returnDate: parsed.returnDate,
-      tripType: parsed.tripType,
+      origin: { iataCode: origin, displayName: '' },
+      destination: { iataCode: destination, displayName: '' },
+      departDate: departDate,
+      returnDate: returnDate,
+      tripType: tripType,
       passengers: {
-        adults: parsed.adults,
-        children: parsed.children,
-        infants: parsed.infants,
+        adults: adults,
+        children: children,
+        infants: infants,
       },
     };
   }

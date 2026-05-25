@@ -47,7 +47,7 @@ export class SearchCriteria implements ISearchCriteria {
     const raw = Object.fromEntries(params.entries());
     const result = searchUrlSchema.safeParse(raw);
 
-    if (result.error) return null;
+    if (!result.success) return null;
 
     return new SearchCriteria({
       origin: result.data.origin,
