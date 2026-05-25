@@ -10,22 +10,22 @@ const useSearchForm = (initialState: ISearchQuery) => {
     setFormState((prev) => ({ ...prev, [field]: value }));
   }, []);
 
-  const validationResult = useMemo(() => SearchQueryValidator.validate(formState), [formState]);
+  const searchFormResults = useMemo(() => SearchQueryValidator.validate(formState), [formState]);
 
-  const isValid = useCallback(() => validationResult.ok, [validationResult]);
+  const isValid = useCallback(() => searchFormResults.ok, [searchFormResults]);
 
   const fieldFailures = useMemo(() => {
-    if (validationResult.ok) return {};
-    return validationResult.failures;
-  }, [validationResult]);
+    if (searchFormResults.ok) return {};
+    return searchFormResults.failures;
+  }, [searchFormResults]);
 
   const handleSubmit = useCallback(() => {
-    if (!validationResult.ok) return; // proteger la validación a través del modelo también está protegida por la UI.
+    if (!searchFormResults.ok) return; // proteger la validación a través del modelo también está protegida por la UI.
 
-    const query = SearchQuery.create(validationResult.value);
+    const query = SearchQuery.create(searchFormResults.value);
     const params = SearchRequest.fromSearchQuery(query);
     window.location.assign(`/results?${params.toString()}`);
-  }, [validationResult]);
+  }, [searchFormResults]);
 
   return { formState, setField, isValid, handleSubmit, fieldFailures };
 };

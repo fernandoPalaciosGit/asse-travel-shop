@@ -1,6 +1,5 @@
 import type { Airport, TripType } from '@asse/shared-kernel';
 import { PassengerCount, type IPassengerCount } from './PassengerCount';
-import type { ValidatedSearchInput } from './SearchQueryValidator';
 
 export interface ISearchQuery {
   readonly origin: Airport;
@@ -36,7 +35,7 @@ export class SearchQuery implements ISearchQuery {
     Object.freeze(this);
   }
 
-  static create(validated: ValidatedSearchInput): SearchQuery {
+  static create(validated: ISearchQuery): SearchQuery {
     const passengersResult = PassengerCount.create(validated.passengers);
     if (!passengersResult.ok)
       throw new Error('Invariant: ValidatedSearchInput has invalid passengers');
