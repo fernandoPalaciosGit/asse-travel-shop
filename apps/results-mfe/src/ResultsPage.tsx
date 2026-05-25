@@ -1,8 +1,8 @@
 import { BffProvider, TranslationProvider } from '@asse/shared-kernel';
-import { parseSearchCriteria } from './domain/parseSearchCriteria';
+import { SearchCriteria } from './domain/SearchCriteria';
 
 function ResultsContent() {
-  const criteria = parseSearchCriteria(new URLSearchParams(window.location.search));
+  const criteria = SearchCriteria.fromUrlParams(new URLSearchParams(window.location.search));
 
   if (criteria === null) return null;
 
