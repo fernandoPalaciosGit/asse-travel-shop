@@ -10,6 +10,9 @@ export type { HttpClient } from './http/HttpClient.js';
 export { HttpError } from './http/HttpError.js';
 export { BffProvider, useBffClient } from './http/BffProvider.js';
 
+export { searchUrlSchema } from './search/searchUrlSchema.js';
+export type { SearchUrlParams } from './search/searchUrlSchema.js';
+
 export { useDebounce } from './hooks/useDebounce.js';
 
 export { TranslationProvider, useTranslation } from './i18n/TranslationProvider.js';

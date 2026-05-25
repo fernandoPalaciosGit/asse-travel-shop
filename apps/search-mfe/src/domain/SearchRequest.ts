@@ -1,17 +1,6 @@
-import { z } from 'zod';
+import { searchUrlSchema } from '@asse/shared-kernel';
 import type { ISearchQuery } from './SearchQuery';
 import type { SearchQuery } from './SearchQuery';
-
-const UrlParamsSchema = z.object({
-  origin: z.string().default(''),
-  destination: z.string().default(''),
-  departDate: z.string().default(''),
-  returnDate: z.string().optional(),
-  tripType: z.enum(['one-way', 'round-trip']).default('round-trip'),
-  adults: z.coerce.number().int().min(1).default(1),
-  children: z.coerce.number().int().min(0).default(0),
-  infants: z.coerce.number().int().min(0).default(0),
-});
 
 export class SearchRequest {
   static fromSearchQuery(query: SearchQuery): URLSearchParams {
@@ -35,7 +24,7 @@ export class SearchRequest {
 
   static fromUrlParams(params: URLSearchParams): ISearchQuery {
     const raw = Object.fromEntries(params.entries());
-    const parsed = UrlParamsSchema.parse(raw);
+    const parsed = searchUrlSchema.parse(raw);
 
     return {
       origin: { iataCode: parsed.origin, displayName: '' },
